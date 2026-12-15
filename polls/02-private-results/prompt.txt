@@ -1,0 +1,9 @@
+Help me build a “Pizza or tacos?” poll on Pagelove. Guests should see two buttons and “Thanks, your vote was counted.” after a successful vote. Never send guests the totals. Anyone with the private results link can see both counts update automatically.
+
+Use Poll 2 from a clean copy of pagelove/community-examples. Follow polls/README.md. Ask for the repository files or my site's HTTPS address if missing. Never ask me to paste credentials into chat.
+
+Run node polls/build.mjs 2 SITE_URL with my address. The default voting path is /community-polls/private-results/index.html. If I specify another folder or this poll already exists, use an approved unused folder by adding --folder=NAME at the end of the command. Ask me for a folder name if needed. Use the generated paths everywhere. Never overwrite an existing poll.
+
+If authorized, upload only the contents of the generated site folder, policy first. Otherwise give me setup instructions. Tell me where to find KEEP-PRIVATE.txt locally. Never upload it or expose the private link in chat, logs or screenshots.
+
+Share the actual voting link after checking it opens. With permission to cast test votes, use separate guest and organizer sessions. Confirm the receipt, automatic totals and persistence after reload. Verify that missing or incorrect keys reveal no results and guests cannot read the ballots. Report what passed, what you couldn't check and how many test votes remain.

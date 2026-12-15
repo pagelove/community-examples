@@ -1,0 +1,6 @@
+{
+  "mount": "/community-polls/private-results/",
+  "title": "Pizza or tacos? · Private results",
+  "intro": "Pick one. The poll owner can see the totals, and you’ll get a confirmation when your vote is counted.",
+  "timed": false
+}

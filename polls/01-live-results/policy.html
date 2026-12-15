@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><title>Community poll rules</title></head><body>
+  <div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+    <meta itemprop="actor" content="*"><meta itemprop="resource" content="/community-polls/live/policy.html">
+    <meta itemprop="method" content="*"><meta itemprop="action" content="Deny">
+  </div>
+  <div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+    <meta itemprop="actor" content="*"><meta itemprop="resource" content="/community-polls/live/votes.html">
+    <meta itemprop="method" content="GET"><meta itemprop="action" content="Allow">
+  </div>
+  <div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+    <meta itemprop="actor" content="*"><meta itemprop="resource" content="/community-polls/live/votes.html">
+    <meta itemprop="method" content="POST"><meta itemprop="selector" content="#ballots"><meta itemprop="action" content="Allow">
+  </div>
+  <div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+    <meta itemprop="actor" content="*"><meta itemprop="resource" content="/community-polls/live/votes.html">
+    <meta itemprop="method" content="PUT"><meta itemprop="method" content="DELETE"><meta itemprop="method" content="MOVE"><meta itemprop="action" content="Deny">
+  </div>
+  <div itemscope itemtype="https://pagelove.org/Trigger">
+    <meta itemprop="resource" content="/community-polls/live/votes.html"><meta itemprop="method" content="POST">
+    <div itemprop="action" itemscope itemtype="https://pagelove.org/JavaScript/Module">
+      <script itemprop="source" type="module">
+        export default function ({ request }) {
+          const header = name => Object.entries(request.headers || {})
+            .find(([key]) => key.toLowerCase() === name)?.[1];
+          const body = request.rawBody;
+          const ballot = /^<li data-vote="([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})" data-choice="(pizza|tacos)">\2<\/li>$/;
+          if (header('origin') !== '__SITE_ORIGIN__' ||
+              header('range') !== 'selector=#ballots' ||
+              header('content-type')?.split(';')[0] !== 'text/html' ||
+              typeof body !== 'string' || body.length > 125 || !ballot.test(body)) {
+            throw { schema_url: 'https://pagelove.org/HTTPResponse', status: 400,
+              body: 'Choose pizza or tacos.', headers: { 'Cache-Control': 'no-store' } };
+          }
+        }
+      </script>
+    </div>
+  </div>
+</body></html>

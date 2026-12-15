@@ -1,0 +1,9 @@
+Help me build a one-hour “Pizza or tacos?” poll on Pagelove. Open at 10:30 a.m. and close at 11:30 a.m. Show local times, disable both buttons outside the hour even in an open tab, and reject early and late votes on the server. Guests get a receipt without totals. The private link shows live totals, readable vote times and a chart by clock hour.
+
+Use Poll 3 from a clean copy of pagelove/community-examples. Follow polls/README.md. Ask for any missing files, HTTPS site address, date and time zone. Confirm the UTC offset for that date. Never ask me to paste credentials into chat.
+
+Run node polls/build.mjs 3 SITE_URL START with my address and the agreed start, including the offset, such as 2030-05-15T10:30-04:00. Substitute my confirmed date and offset. The default voting path is /community-polls/timed-results/index.html. If I specify another folder or this poll already exists, append --folder=NAME for an approved unused folder. Ask me for a folder name if needed. Use the generated paths everywhere. Never overwrite an existing poll.
+
+If authorized, upload only the contents of the generated site folder, policy first. Otherwise give me setup instructions. Tell me where to find KEEP-PRIVATE.txt locally. Never upload it or expose the private link in chat, logs or screenshots.
+
+Share the actual voting link after checking it opens. With permission to cast test votes, check the guest and organizer views separately. Verify automatic opening and closing, accepted votes, timestamps, hourly counts and private access. Confirm early and late submissions leave totals and history unchanged. If the schedule prevents a check, report it as pending. Only use separate temporary schedules if authorized. Keep the requested window intact. Report which checks ran and how many test votes remain.

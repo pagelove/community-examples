@@ -1,0 +1,7 @@
+Help me build a public “Pizza or tacos?” poll on Pagelove. Give people two big buttons. When a vote is saved, show “Your vote is in.” Update both counts and bars on every open screen without a refresh.
+
+Use Poll 1 from a clean copy of pagelove/community-examples. Follow polls/README.md. Ask for the repository files or my site's HTTPS address if missing. Never ask me to paste credentials into chat.
+
+Run node polls/build.mjs 1 SITE_URL with my address. The default voting path is /community-polls/live/index.html. If I specify another folder or this poll already exists, use an approved unused folder by adding --folder=NAME at the end of the command. Ask me for a folder name if needed. Use the generated paths everywhere. Never overwrite an existing poll.
+
+If authorized, upload only the contents of the generated site folder, policy first. Otherwise give me setup instructions. Share the actual voting link after checking it opens. With permission to cast test votes, open two independent screens, vote on each in turn and check the receipt, both counts and both bars on both screens. Tell me what passed, what you couldn't check and how many test votes remain.
