@@ -1,5 +1,9 @@
-Help me make a “Pizza or tacos?” poll with private results on my Pagelove site. Use Poll 2 from pagelove/community-examples. Ask for my site's HTTPS address if needed. In a clean copy, run node polls/build.mjs 2 SITE_URL with my address in place of SITE_URL.
+Help me build a “Pizza or tacos?” poll on Pagelove. Guests should see two buttons and “Thanks, your vote was counted.” after a successful vote. Never send guests the totals. Anyone with the private results link can see both counts update automatically.
 
-Give guests two buttons. Save each vote privately. Show “Thanks, your vote was counted.” only after a confirmed vote. Do not show guests the totals. Anyone with the separate private link can see both counts update automatically. Check the secret on the server.
+Use Poll 2 from a clean copy of pagelove/community-examples. Follow polls/README.md. Ask for the repository files or my site's HTTPS address if missing. Never ask me to paste credentials into chat.
 
-Check that /community-polls/private-results/ is unused. Follow polls/README.md and upload only the generated site contents if authorized. Otherwise give me instructions. Share the voting link ending in /community-polls/private-results/index.html. Tell me where to find KEEP-PRIVATE.txt locally. Never upload it or paste its contents into chat. Verify the guest receipt and private totals in separate browsers, and check that the results page without the key shows no totals.
+Run node polls/build.mjs 2 SITE_URL with my address. The default voting path is /community-polls/private-results/index.html. If I specify another folder or this poll already exists, use an approved unused folder by adding --folder=NAME at the end of the command. Ask me for a folder name if needed. Use the generated paths everywhere. Never overwrite an existing poll.
+
+If authorized, upload only the contents of the generated site folder, policy first. Otherwise give me setup instructions. Tell me where to find KEEP-PRIVATE.txt locally. Never upload it or expose the private link in chat, logs or screenshots.
+
+Share the actual voting link after checking it opens. With permission to cast test votes, use separate guest and organizer sessions. Confirm the receipt, automatic totals and persistence after reload. Verify that missing or incorrect keys reveal no results and guests cannot read the ballots. Report what passed, what you couldn't check and how many test votes remain.
