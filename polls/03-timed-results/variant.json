@@ -1,0 +1,6 @@
+{
+  "mount": "/community-polls/timed-results/",
+  "title": "Pizza or tacos? · Timed poll",
+  "intro": "Pick one before voting closes. The poll owner can see the results and when each vote arrived.",
+  "timed": true
+}

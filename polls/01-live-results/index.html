@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-design="midnight" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pizza or tacos? · Pagelove community</title>
+  <link rel="stylesheet" href="./poll.css">
+  <script src="./poll.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Pagelove community · Poll 1</p>
+    <h1>Pizza or tacos?</h1>
+    <p class="intro">Pick one and watch the results change for everyone with this page open. Try it on your phone and laptop.</p>
+    <form aria-label="Cast a vote">
+      <button name="choice" value="pizza" type="submit" disabled>Vote for pizza</button>
+      <button name="choice" value="tacos" type="submit" disabled>Vote for tacos</button>
+    </form>
+    <section aria-labelledby="results">
+      <h2 id="results">Live results</h2>
+      <ul>
+        <li><span>Pizza</span><meter id="pizza-meter" aria-label="Pizza share" min="0" max="100" value="0"></meter><output id="pizza">—</output></li>
+        <li><span>Tacos</span><meter id="tacos-meter" aria-label="Tacos share" min="0" max="100" value="0"></meter><output id="tacos">—</output></li>
+      </ul>
+      <p id="total">Loading votes…</p>
+    </section>
+    <p id="feedback" role="status"></p>
+    <noscript>Turn on JavaScript to vote and see live totals.</noscript>
+  </main>
+</body>
+</html>

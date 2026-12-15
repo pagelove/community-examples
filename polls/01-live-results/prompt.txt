@@ -1,0 +1,5 @@
+On my Pagelove Site, create a public “Pizza or tacos?” poll at /poll/. Give guests two big buttons, “Vote for pizza” and “Vote for tacos.”
+
+Save each tap in a shared HTML list on Pagelove. Show “Your vote is in.” Use Pagelove’s live updates to change both counts and bars on every open screen without refreshing.
+
+Give me the link so I can vote on my phone and watch my laptop update.

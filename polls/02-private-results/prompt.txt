@@ -1,0 +1,3 @@
+On my Pagelove site, create a new poll at /lunch-vote/. Ask “Pizza or tacos?” Give guests two big buttons. Save each vote privately and show “Thanks, your vote was counted.” Never send totals to guests.
+
+Give me a separate private results link. Check the secret on the server before returning totals. Show both counts and update them automatically. Test both views in separate browsers. Give me the voting link and label the results link “Keep private.”

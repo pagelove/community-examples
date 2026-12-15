@@ -1,0 +1,3 @@
+On my Pagelove site, make a “Pizza or tacos?” poll. Ask me for the date and time zone. Open at 10:30 a.m. and close at 11:30 a.m. Show local times. Confirm votes without showing totals. Disable both buttons outside that hour, even on open tabs.
+
+Reject early and late votes. Give me a voting link and a separate private results link. Check the secret before showing live totals, a large, readable local time beside each choice, and a chart by clock hour. Test before, during and after voting.
