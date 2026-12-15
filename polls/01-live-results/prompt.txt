@@ -1,5 +1,5 @@
-On my Pagelove Site, create a public “Pizza or tacos?” poll at /poll/. Give guests two big buttons, “Vote for pizza” and “Vote for tacos.”
+Help me build a public “Pizza or tacos?” poll on my Pagelove site. Use Poll 1 from pagelove/community-examples. Ask for my site's HTTPS address if you don't have it. Work from a clean copy of the repository and run node polls/build.mjs 1 SITE_URL with my address in place of SITE_URL.
 
-Save each tap in a shared HTML list on Pagelove. Show “Your vote is in.” Use Pagelove’s live updates to change both counts and bars on every open screen without refreshing.
+Use the two big buttons, “Vote for pizza” and “Vote for tacos.” Save votes in the shared list. After a successful vote, show “Your vote is in.” Update both counts and bars on every open screen without refreshing.
 
-Give me the link so I can vote on my phone and watch my laptop update.
+Check that /community-polls/live/ is unused. Follow polls/README.md and upload only the generated site contents if authorized. Otherwise give me upload instructions. Share the voting link ending in /community-polls/live/index.html. Test a vote in each direction on two screens and tell me what you verified.

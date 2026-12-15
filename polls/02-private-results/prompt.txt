@@ -1,3 +1,5 @@
-On my Pagelove site, create a new poll at /lunch-vote/. Ask “Pizza or tacos?” Give guests two big buttons. Save each vote privately and show “Thanks, your vote was counted.” Never send totals to guests.
+Help me make a “Pizza or tacos?” poll with private results on my Pagelove site. Use Poll 2 from pagelove/community-examples. Ask for my site's HTTPS address if needed. In a clean copy, run node polls/build.mjs 2 SITE_URL with my address in place of SITE_URL.
 
-Give me a separate private results link. Check the secret on the server before returning totals. Show both counts and update them automatically. Test both views in separate browsers. Give me the voting link and label the results link “Keep private.”
+Give guests two buttons. Save each vote privately. Show “Thanks, your vote was counted.” only after a confirmed vote. Do not show guests the totals. Anyone with the separate private link can see both counts update automatically. Check the secret on the server.
+
+Check that /community-polls/private-results/ is unused. Follow polls/README.md and upload only the generated site contents if authorized. Otherwise give me instructions. Share the voting link ending in /community-polls/private-results/index.html. Tell me where to find KEEP-PRIVATE.txt locally. Never upload it or paste its contents into chat. Verify the guest receipt and private totals in separate browsers, and check that the results page without the key shows no totals.

@@ -64,19 +64,20 @@ for (const [number, name] of [['2', 'private-results'], ['3', 'timed-results']])
     const handler = new Function('Ballot', 'Pagelove', 'Date',
       source.slice(source.indexOf('const config')).replace('export default', 'return'))(
         Ballot, { POST: row => rows.push(row) }, class extends Date { static now() { return now; } });
-    async function request(file, rawBody) {
+    async function request(file, fields) {
       try {
-        await handler({ request: { path: mount + file, method: rawBody ? 'POST' : 'GET', rawBody, headers } });
+        await handler({ request: { path: mount + file, method: fields ? 'POST' : 'GET',
+          rawBody: fields ? '<span></span>' : '', headers: { ...headers, ...fields } } });
       } catch (response) {
         if (!response.status) throw response;
         return { status: response.status, data: JSON.parse(response.body) };
       }
       assert.fail('Missing server response');
     }
-    const vote = choice => '<span data-vote="' + randomUUID() + '" data-choice="' + choice + '"></span>';
-    const totals = () => request('results.html', '<span data-admin-key="' + key + '"></span>');
+    const vote = choice => ({ 'x-poll-id': randomUUID(), 'x-poll-choice': choice });
+    const totals = () => request('results.html', { 'x-poll-key': key });
     assert.equal((await request('results.html')).status, 403);
-    assert.equal((await request('results.html', '<span data-admin-key="' + '0'.repeat(64) + '"></span>')).status, 403);
+    assert.equal((await request('results.html', { 'x-poll-key': '0'.repeat(64) })).status, 403);
     if (timed) assert.equal((await request('vote.html', vote('pizza'))).status, 409);
     now = start;
     const ballot = vote('pizza');
@@ -102,3 +103,49 @@ for (const [number, name] of [['2', 'private-results'], ['3', 'timed-results']])
     }
   });
 }
+
+test('An isolated folder changes both routes and policy without changing the site origin', t => {
+  const { build, read } = fixture(t);
+  assert.notEqual(build('1', origin, '--folder=../old').status, 0);
+  assert.notEqual(build('3', origin, '2099-02-30T10:30Z').status, 0);
+  for (const [n, name] of [['1', 'live'], ['2', 'private-results'], ['3', 'timed-results']]) {
+    const r = build(n, origin, '--folder=friday-lunch');
+    assert.equal(r.status, 0, r.stderr);
+    const folder = '0' + n + '-' + (n === '1' ? 'live-results' : name);
+    const path = '/friday-lunch/' + name + '/';
+    const policy = read(folder + '/site' + path + 'policy.html');
+    assert.ok(policy.includes(origin) && policy.includes(path));
+    assert.ok(!policy.includes('/community-polls/'));
+    if (n !== '1') assert.ok(read(folder + '/KEEP-PRIVATE.txt').startsWith(origin + path));
+  }
+});
+
+test('Each walkthrough prompt builds its stated default path', t => {
+  const { build, read } = fixture(t);
+  const folders = ['01-live-results', '02-private-results', '03-timed-results'];
+  const when = (new Date().getUTCFullYear() + 1) + '-05-15T10:30-04:00';
+  for (const [i, folder] of folders.entries()) {
+    const prompt = readFileSync(new URL('./' + folder + '/prompt.txt', import.meta.url), 'utf8');
+    const command = prompt.match(/node polls\/build\.mjs ([123]) SITE_URL( START)?/);
+    assert.ok(command);
+    assert.equal(command[1], String(i + 1));
+    const result = build(command[1], origin, ...(command[2] ? [when] : []));
+    assert.equal(result.status, 0, result.stderr);
+    const route = prompt.match(/\/community-polls\/[a-z-]+\/index\.html/)[0];
+    assert.ok(result.stdout.includes(origin + route));
+    const dir = folder + '/site' + route.slice(0, -10);
+    assert.ok(read(dir + 'index.html').includes('Pizza or tacos?'));
+    if (i === 0) continue;
+    const policy = read(dir + 'policy.html');
+    const admin = read(dir + 'admin.js');
+    const guest = read(dir + 'guest.js');
+    assert.ok(admin.includes('X-Poll-Key') && guest.includes('X-Poll-Choice'));
+    for (const script of [admin, guest]) {
+      assert.ok(script.includes("body: '<span></span>'"));
+    }
+    if (i === 2) {
+      assert.ok(policy.includes('"opensAt":' + Date.parse(when)));
+      assert.ok(policy.includes('"closesAt":' + Date.parse(when.replace('10:30', '11:30'))));
+    }
+  }
+});

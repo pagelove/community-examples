@@ -4,8 +4,8 @@ const config = __POLL_CONFIG__;
 const ledger = config.mount + '_private/ballots.html';
 const choices = ['pizza', 'tacos'];
 const voteId = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const voteMarkup = /^<span data-vote="([a-f0-9-]{36})" data-choice="(pizza|tacos)"><\/span>$/;
-const adminProof = /^<span data-admin-key="([a-f0-9]{64})"><\/span>$/;
+// A plain HTML append must never store the choice or private link.
+const command = '<span></span>';
 
 function reply(status, body) {
   throw {
@@ -23,11 +23,9 @@ async function validPrivateLink(request) {
   if (request.method !== 'POST' || header(request, 'origin') !== config.origin ||
       header(request, 'range') !== 'selector=#command' ||
       header(request, 'content-type')?.split(';')[0] !== 'text/html') return false;
-  const raw = request.rawBody;
-  if (typeof raw !== 'string' || raw.length > 100) return false;
-  const match = adminProof.exec(raw);
-  if (!match) return false;
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(match[1]));
+  const key = header(request, 'x-poll-key');
+  if (request.rawBody !== command || typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key)) return false;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
   const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
   let difference = 0;
   for (let i = 0; i < hex.length; i++) difference |= hex.charCodeAt(i) ^ config.adminKeyHash.charCodeAt(i);
@@ -67,13 +65,11 @@ export default async function ({ request }) {
     reply(400, { message: 'Use the poll page to vote.' });
   }
 
-  const raw = request.rawBody;
-  if (typeof raw !== 'string' || raw.length > 128) reply(400, { message: 'Invalid vote.' });
-  const match = voteMarkup.exec(raw);
-  if (!match || !voteId.test(match[1])) {
+  const id = header(request, 'x-poll-id');
+  const choice = header(request, 'x-poll-choice');
+  if (request.rawBody !== command || typeof id !== 'string' || !voteId.test(id) || !choices.includes(choice)) {
     reply(400, { message: 'Choose pizza or tacos.' });
   }
-  const [, id, choice] = match;
   if (opensAt !== null && Date.now() < opensAt) reply(409, { message: 'Voting has not started.' });
   if (!open(Date.now())) reply(410, { message: 'This poll is closed.' });
   const existing = Ballot.search({ id }, { from: ledger })[0];

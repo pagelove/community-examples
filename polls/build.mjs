@@ -2,7 +2,12 @@ import { randomBytes, createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const [number, origin, start] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const folder = args.at(-1)?.startsWith('--folder=') ? args.pop().slice(9) : 'community-polls';
+if (!/^[a-z][a-z0-9-]{0,47}$/.test(folder) || args.length > 3) {
+  throw Error('Use --folder=example as the last argument. Choose a simple lowercase folder name.');
+}
+const [number, origin, start] = args;
 const folders = { '1': '01-live-results', '2': '02-private-results', '3': '03-timed-results' };
 if (!Object.hasOwn(folders, number) || !/^https:\/\/[a-z0-9][a-z0-9-]*\.onpagelove\.com$/.test(origin ?? '')) {
   throw Error('Use node polls/build.mjs 1 https://your-site.onpagelove.com (no trailing slash).');
@@ -13,6 +18,14 @@ const options = number === '1' ? { mount: '/community-polls/live/' }
   : JSON.parse(await read(source + 'variant.json'));
 const key = number === '1' ? null : randomBytes(32).toString('hex');
 const adminKeyHash = key ? createHash('sha256').update(key).digest('hex') : null;
+// Reject dates that JavaScript would silently roll into the next month.
+if (start && /^\d{4}-\d\d-\d\dT/.test(start)) {
+  const day = start.slice(0, 10);
+  const midnight = new Date(day + 'T00:00Z');
+  if (!Number.isFinite(+midnight) || midnight.toISOString().slice(0, 10) !== day || start.slice(11, 13) === '24') {
+    throw Error('Choose a valid calendar date and a time between 00:00 and 23:59.');
+  }
+}
 const opensAt = options.timed ? (start ? Date.parse(start) : Date.now()) : null;
 const closesAt = options.timed ? opensAt + 3600000 : null;
 if (start && (!options.timed || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/.test(start)
@@ -21,6 +34,7 @@ if (start && (!options.timed || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$
 }
 
 if (!/^\/community-polls\/[a-z-]+\/$/.test(options.mount)) throw Error('Invalid poll folder.');
+options.mount = options.mount.replace('/community-polls/', '/' + folder + '/');
 const output = resolve('build', folders[number]);
 await mkdir(resolve('build'), { recursive: true });
 await mkdir(output); // Never overwrite an existing private link or ballot file.
@@ -34,7 +48,7 @@ const write = async (name, text) => {
 if (number === '1') {
   for (const name of ['index.html', 'votes.html', 'policy.html', 'poll.css', 'poll.js']) {
     const text = await read(source + name);
-    await write(name, text.replace('__SITE_ORIGIN__', origin));
+    await write(name, text.replace('__SITE_ORIGIN__', origin).replaceAll('/community-polls/live/', options.mount));
   }
 } else {
   await buildPrivate();

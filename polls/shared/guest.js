@@ -20,6 +20,7 @@ function closed() {
 
 async function loadStatus() {
   try {
+    const started = performance.now();
     const response = await fetch('./vote.html', { cache: 'no-store' });
     if (!response.ok) throw Error('Poll unavailable');
     const state = await response.json();
@@ -38,7 +39,7 @@ async function loadStatus() {
       statusText.textContent = 'Voting closes ' + new Date(state.closesAt).toLocaleString(undefined, {
         dateStyle: 'medium', timeStyle: 'short'
       }) + ' (your local time).';
-      const delay = state.closesAt - state.now;
+      const delay = state.closesAt - state.now - (performance.now() - started) / 2;
       if (delay <= 2_147_483_647) closeTimer = setTimeout(closed, Math.max(0, delay));
     }
     controls();
@@ -58,17 +59,32 @@ form.addEventListener('submit', async event => {
   controls();
   feedback.textContent = 'Sending your vote…';
   try {
-    const response = await fetch('./vote.html', {
-      method: 'POST', cache: 'no-store',
-      headers: { 'Content-Type': 'text/html', Range: 'selector=#command' },
-      body: '<span data-vote="' + retry.id + '" data-choice="' + choice + '"></span>'
+    const send = () => fetch('./vote.html', {
+      method: 'POST', redirect: 'error', cache: 'no-store',
+      headers: {
+        'Content-Type': 'text/html', Range: 'selector=#command',
+        'X-Poll-Id': retry.id, 'X-Poll-Choice': retry.choice
+      },
+      body: '<span></span>'
     });
+    let response = await send();
+    // A newly uploaded site may briefly serve HTML instead of a receipt.
+    // Retry once with the same ID. An HTML response never confirms a vote.
+    if (response.ok && !response.headers.get('content-type')?.includes('application/json')) {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      if (!open) {
+        feedback.textContent = 'We couldn’t confirm your vote before voting stopped.';
+        return;
+      }
+      response = await send();
+    }
     if (response.status === 410) {
       closed();
       feedback.textContent = 'Your vote arrived after the poll closed.';
       return;
     }
-    if (!response.ok || (await response.json()).accepted !== true) throw Error('Vote unconfirmed');
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json') ||
+        (await response.json()).accepted !== true) throw Error('Vote unconfirmed');
     confirmed = true;
     feedback.textContent = 'Thanks, your vote was counted.';
   } catch {

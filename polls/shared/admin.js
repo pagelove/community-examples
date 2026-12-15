@@ -72,11 +72,11 @@ async function update() {
   try {
     const response = await fetch('./results.html', {
       method: 'POST', cache: 'no-store', referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'text/html', Range: 'selector=#command' },
-      body: '<span data-admin-key="' + key + '"></span>'
+      headers: { 'Content-Type': 'text/html', Range: 'selector=#command', 'X-Poll-Key': key },
+      body: '<span></span>', redirect: 'error'
     });
     if (location.hash.slice(1) !== key) return;
-    if (!response.ok) {
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
       hideResults();
       message.textContent = response.status === 401 || response.status === 403
         ? 'This private results link is invalid.'
