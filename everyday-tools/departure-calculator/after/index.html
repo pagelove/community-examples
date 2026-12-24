@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-design="midnight" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>What time do I need to leave?</title>
+  <!-- Pagelove Midnight 63aa695a52e38243fe07cb26b48d0ee6e7f95b5a -->
+  <link rel="stylesheet" href="./styles/fonts.css">
+  <link rel="stylesheet" href="./styles/library-components.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/theme.css">
+  <link rel="stylesheet" href="./leave.css">
+  <script defer src="./leave.js"></script>
+</head>
+<body>
+  <main>
+    <h1>What time do I need to leave?</h1>
+    <p id="hint">For a 9 AM appointment, allow 30 minutes to get ready, 25 minutes to drive, and 10 minutes to park and walk in. Arrive 5 minutes early. Turn on JavaScript to change the times.</p>
+    <div class="plan">
+    <form aria-label="Appointment details" autocomplete="off" hidden>
+      <div class="pl-field">
+        <label class="pl-field__label" for="appointment">Appointment time</label>
+        <div class="pl-field__control">
+          <input id="appointment" class="pl-field__input" type="time" value="09:00" required aria-describedby="appointment-error">
+        </div>
+        <span class="error" id="appointment-error"></span>
+      </div>
+      <div class="pl-field">
+        <label class="pl-field__label" for="prep">Getting ready</label>
+        <div class="pl-field__control">
+          <input id="prep" aria-label="Getting ready in minutes" class="pl-field__input" type="number" inputmode="numeric" min="0" max="1440" step="1" value="30" required aria-describedby="prep-error">
+          <span>min</span>
+        </div>
+        <span class="error" id="prep-error"></span>
+      </div>
+      <div class="pl-field">
+        <label class="pl-field__label" for="drive">Driving time</label>
+        <div class="pl-field__control">
+          <input id="drive" aria-label="Driving time in minutes" class="pl-field__input" type="number" inputmode="numeric" min="0" max="1440" step="1" value="25" required aria-describedby="drive-error">
+          <span>min</span>
+        </div>
+        <span class="error" id="drive-error"></span>
+      </div>
+      <div class="pl-field">
+        <label class="pl-field__label" for="park">Park and walk</label>
+        <div class="pl-field__control">
+          <input id="park" aria-label="Park and walk in minutes" class="pl-field__input" type="number" inputmode="numeric" min="0" max="1440" step="1" value="10" required aria-describedby="park-error">
+          <span>min</span>
+        </div>
+        <span class="error" id="park-error"></span>
+      </div>
+      <div class="pl-field">
+        <label class="pl-field__label" for="early">Arrive early</label>
+        <div class="pl-field__control">
+          <input id="early" aria-label="Arrive early in minutes" class="pl-field__input" type="number" inputmode="numeric" min="0" max="1440" step="1" value="5" required aria-describedby="early-error">
+          <span>min</span>
+        </div>
+        <span class="error" id="early-error"></span>
+      </div>
+    </form>
+    <div class="answers" role="status" aria-atomic="true">
+      <dl>
+        <div id="start" class="result">
+          <dt>Start getting ready</dt>
+          <dd><span class="clock-face" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="60" height="60" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2">
+              <circle cx="30" cy="30" r="28"></circle>
+              <path d="M30 7v3M53 30h-3M30 53v-3M7 30h3"></path>
+              <path class="hour" transform="rotate(235 30 30)" d="M30 30V17" stroke-width="3.5"></path>
+              <path class="minute" transform="rotate(300 30 30)" d="M30 30V11"></path>
+              <circle cx="30" cy="30" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </span><span class="time">7:50 AM</span><span class="day"></span></dd>
+        </div>
+        <div id="leave" class="result">
+          <dt>Leave home</dt>
+          <dd><span class="clock-face" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="60" height="60" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2">
+              <circle cx="30" cy="30" r="28"></circle>
+              <path d="M30 7v3M53 30h-3M30 53v-3M7 30h3"></path>
+              <path class="hour" transform="rotate(250 30 30)" d="M30 30V17" stroke-width="3.5"></path>
+              <path class="minute" transform="rotate(120 30 30)" d="M30 30V11"></path>
+              <circle cx="30" cy="30" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </span><span class="time">8:20 AM</span><span class="day"></span></dd>
+        </div>
+      </dl>
+      <p hidden>Complete the fields to see your times.</p>
+    </div>
+    </div>
+  </main>
+</body>
+</html>

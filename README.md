@@ -14,8 +14,12 @@ Build a little web app that other people can use. Start with a lunch poll. Open 
 
 **New to GitHub?** A repository is a folder of files with a history of changes. Use **Code → Download ZIP**, unzip it, and open the folder containing this README. You can read a single prompt right here without downloading anything.
 
+## What time do I need to leave?
+
+[Try both departure calculators](everyday-tools/departure-calculator/) in your browser. See why a 9 AM appointment can mean leaving at 8:20, then [copy the prompts](everyday-tools/departure-calculator/PROMPTS.md) to make your own.
+
 ## Share what you make
 
-What would you ask your group? Share your question or voting page in **#learn-and-share** on Pagelove Discord. Keep private results links to yourself. Ask in **#support** for general help or use [Community@pagelove.com](mailto:Community@pagelove.com) for private reports.
+Share your calculator, poll or question in **#learn-and-share** on Pagelove Discord. Keep private results links to yourself. Ask in **#support** for general help or use [Community@pagelove.com](mailto:Community@pagelove.com) for private reports.
 
 [Contribute an example](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [MIT license](LICENSE)
